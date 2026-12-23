@@ -4,12 +4,15 @@ Incluido en el instalador (los textos completos están en python\LICENSE.txt y e
 python\Lib\site-packages\*.dist-info):
   Python (PSF), Tcl/Tk (BSD), aiohttp (Apache 2.0 y MIT), cryptography (Apache 2.0 o BSD),
   iroh (Apache 2.0 o MIT), NumPy (BSD), psutil (BSD), pydantic (MIT), segno (BSD),
+  pypdf (BSD), defusedxml (PSF), ONNX Runtime (MIT),
   sherpa-onnx (Apache 2.0), sounddevice (MIT) y PortAudio (MIT).
 
 Descargado durante la instalación desde su origen:
   llama.cpp (MIT), https://github.com/ggml-org/llama.cpp
   Qwen3.5 (Apache 2.0), de Alibaba Cloud; conversión GGUF de Unsloth
   Parakeet TDT 0.6B v3 (CC BY 4.0), de NVIDIA; convertido a ONNX por el proyecto sherpa-onnx
+  STT Es FastConformer Hybrid Large P&C (CC BY 4.0), de NVIDIA; modificado para Alfred: se ha
+  seguido entrenando con Mozilla Common Voice (CC0) y voces sintéticas, y reducido a 8 bits
   Silero VAD (MIT)
   Voz «sharvard» de Piper, entrenada con el corpus Sharvard (CC BY 3.0),
   https://datashare.ed.ac.uk/handle/10283/574
@@ -17,7 +20,7 @@ Descargado durante la instalación desde su origen:
 
 App de Android:
   Kotlin, AndroidX y Jetpack Compose (Apache 2.0), ZXing Android Embedded (Apache 2.0),
-  iroh (Apache 2.0 o MIT), JNA (Apache 2.0) y llama.cpp (MIT).
+  iroh (Apache 2.0 o MIT), JNA (Apache 2.0), llama.cpp (MIT) y ONNX Runtime (MIT).
 
 Tipografía de la web:
   Bodoni Moda (SIL Open Font License 1.1), https://github.com/indestructible-type/Bodoni
