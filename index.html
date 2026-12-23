@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#130c0d">
+<title>Alfred, asistente de voz para su PC y su móvil</title>
+<meta name="description" content="Alfred le oye, le contesta y hace lo que le pide en Windows y Android. Su inteligencia y su voz funcionan dentro de su propio ordenador.">
+<meta property="og:title" content="Alfred, asistente de voz para su PC y su móvil">
+<meta property="og:description" content="Le oye, le contesta y hace lo que le pide en Windows y Android.">
+<meta property="og:image" content="https://pan23o.github.io/alfred/img/ventana.webp">
+<link rel="icon" href="alfred.svg"><link rel="preload" href="bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salta" href="#descargar">Ir a la descarga</a>
+<div class="bordes" aria-hidden="true"></div>
+
+<div class="isla" id="isla" data-modo="reposo">
+  <div class="isla-dentro">
+    <svg class="emblema" viewBox="0 0 100 100" aria-hidden="true"><use href="#a"/></svg>
+    <p id="isla-texto" role="status">Alfred</p>
+    <span class="ondas" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+  </div>
+</div>
+
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <linearGradient id="fuego" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb067"/><stop offset=".5" stop-color="#ff6a2b"/><stop offset="1" stop-color="#e23a1e"/></linearGradient>
+  <symbol id="a" viewBox="0 0 100 100"><path fill="url(#fuego)" d="M50 8 86 92H67.500L50 48 32.500 92H14z"/><path fill="#fff3e8" d="M50 71 32 61v21zM50 72l18 10V61z"/><circle cx="50" cy="71.500" r="7.500" fill="#1b1112"/><circle cx="50" cy="71.500" r="5.200" fill="#fff3e8"/></symbol>
+</defs></svg>
+
+<main>
+<section class="portada">
+  <h1>¿Sí, señor?</h1>
+  <div class="entrada">
+    <div class="oferta" id="descargar">
+      <p class="frase">Alfred es un asistente para su PC y su móvil. Diga su nombre y pídale algo: abre programas, escribe, busca en internet, le recuerda las cosas y le contesta de viva voz.</p>
+      <div class="botones">
+        <a class="boton pc" href="Alfred-0.5.1.exe" download>Descargar para Windows <small>94 MB</small></a>
+        <a class="boton movil" href="Alfred-0.5.1.apk" download>Descargar para Android <small>31 MB</small></a>
+      </div>
+      <p class="nota" id="nota">Gratis, sin cuenta y sin anuncios. Versión 0.5.1.</p>
+    </div>
+    <div class="prueba">
+      <h2>Pídale algo ahora</h2>
+      <ul id="frases">
+        <li><button type="button" data-voz="spotify" data-modo="habla" data-dice="Abriendo Spotify, señor.">Abre Spotify</button></li>
+        <li><button type="button" data-voz="tiempo" data-modo="habla" data-dice="En Sevilla hay 17 grados y está despejado, señor. Hoy, máxima de 17 y mínima de 7.">¿Qué tiempo hace en Sevilla?</button></li>
+        <li><button type="button" data-voz="nota" data-modo="habla" data-dice="Ya está escrito en el bloc de notas, señor.">Escribe la lista de tareas en el bloc de notas</button></li>
+        <li><button type="button" data-voz="whatsapp" data-modo="permiso" data-dice="Necesito su autorización, señor. Revísela en pantalla.">Mándale un WhatsApp a Marcos</button></li>
+        <li><button type="button" data-voz="recordatorio" data-modo="habla" data-dice="Señor, le recuerdo: sacar la pizza del horno.">Recuérdame sacar la pizza</button></li>
+      </ul>
+      <p class="nota">Son respuestas grabadas con la voz real de Alfred. Suba el volumen.</p>
+    </div>
+  </div>
+  <div class="escena">
+    <img class="ventana" src="img/ventana.webp" width="1225" height="850" alt="Ventana de Alfred en Windows: acaba de contestar qué tiempo hace en Sevilla y muestra el estado del PC y los móviles conectados.">
+    <img class="telefono" src="img/movil.webp" width="720" height="1600" alt="Alfred en el móvil, con la A en el centro y la lista de lo que ha hecho.">
+  </div>
+</section>
+
+<section class="pedir">
+  <h2>Lo que puede pedirle</h2>
+  <div class="grupos">
+    <div><h3>En el ordenador</h3><ul><li>Abre el Discord y el Steam.</li><li>Escríbeme una carta para el casero en el bloc de notas.</li><li>Cierra Spotify.</li><li>Haz una captura de pantalla.</li><li>Búscame el documento del currículum.</li></ul></div>
+    <div><h3>En internet</h3><ul><li>¿Quién ganó el último Mundial?</li><li>¿Va a llover mañana?</li><li>Dime las noticias.</li><li>Ponme un vídeo de recetas de tortilla.</li><li>¿Cuánto cuesta una PlayStation 5?</li></ul></div>
+    <div><h3>En el móvil</h3><ul><li>Abre WhatsApp en mi móvil.</li><li>No encuentro el móvil, hazlo sonar.</li><li>Pon una alarma a las siete y media.</li><li>Llévame a Sevilla.</li><li>Enciende la linterna.</li></ul></div>
+    <div><h3>Para no olvidar</h3><ul><li>Avísame en media hora de la pizza.</li><li>Apunta tomates en la lista de la compra.</li><li>¿Qué me falta por comprar?</li><li>Recuerda que vivo en Sevilla.</li><li>¿Cuánto es el 21 por ciento de 350?</li></ul></div>
+  </div>
+</section>
+
+<section class="permiso">
+  <div>
+    <h2>Un mayordomo no actúa a sus espaldas</h2>
+    <p>Antes de enviar un mensaje, apagar el ordenador o tocar algo delicado, Alfred le enseña exactamente qué va a hacer y espera su permiso. Con «Detener todo» lo para al instante, desde el PC o desde el móvil.</p>
+    <p>Lo que dice se convierte en texto dentro de su ordenador, y allí mismo piensa la respuesta. Solo sale a internet lo que haya que buscar.</p>
+  </div>
+  <img src="img/isla4.webp" width="1024" height="400" alt="Aviso de Alfred en lo alto de la pantalla: necesita permiso para crear un archivo, con los botones Autorizar y Rechazar.">
+</section>
+
+<section class="instalar" id="instalar">
+  <h2>Cómo instalarlo</h2>
+  <ol>
+    <li><h3>En el PC</h3><p>Abra <strong>Alfred-0.5.1.exe</strong> y elija cuánta inteligencia quiere. El instalador descarga la voz y la IA, entre 0,6 y 6,3 GB.</p><p>Windows puede avisar de que no conoce el programa, porque no lleva firma de pago. Pulse <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
+    <li><h3>En el móvil</h3><p>Descargue la app desde este mismo sitio y ábrala. Android le pedirá permiso para instalar apps de su navegador.</p><p class="solo-pc"><img src="img/qr.svg" width="132" height="132" alt="Código QR con la dirección de esta página"><span>Apunte aquí con la cámara para abrir esta página en el móvil.</span></p></li>
+    <li><h3>Los dos juntos</h3><p>En la ventana de Alfred pulse <strong>Conectar mi móvil</strong> y escanee el código con la app. Compruebe que los dos muestran el mismo número y acepte.</p><p>Desde entonces funciona también fuera de casa, mientras el PC esté encendido.</p></li>
+  </ol>
+</section>
+
+<section class="saber">
+  <h2>Antes de descargarlo</h2>
+  <dl>
+    <div><dt>Qué PC hace falta</dt><dd>Windows de 64 bits. Está probado en Windows 11; en Windows 10 todavía no. La opción completa pide una tarjeta gráfica de 8 GB, la ligera 8 GB de RAM, y «solo órdenes sencillas» va en casi cualquiera.</dd></div>
+    <div><dt>Qué móvil hace falta</dt><dd>Android 12 o posterior. No hay versión para iPhone. Sin el PC, la app solo hace lo básico: abrir apps, alarmas, linterna, la hora.</dd></div>
+    <div><dt>Qué hace solo a medias</dt><dd>Es un proyecto personal en desarrollo. A veces entiende mal una frase o se equivoca en un dato: compruebe lo importante. Los WhatsApp se envían desde la aplicación de WhatsApp del PC, que tiene que estar instalada.</dd></div>
+    <div><dt>Cómo se actualiza</dt><dd>En el PC, volviendo a esta página y ejecutando el instalador nuevo; sus ajustes se conservan. La app del móvil se actualiza sola desde su PC.</dd></div>
+    <div><dt>Cómo se quita</dt><dd>En Configuración, Aplicaciones, Alfred, Desinstalar. En Android, como cualquier otra app.</dd></div>
+  </dl>
+  <details><summary>Comprobar que la descarga es la original</summary>
+    <p>Huella SHA-256 de cada archivo:</p>
+    <p><strong>Alfred-0.5.1.exe</strong><code>13bd4af9cb1ac334068d92c744310de7f0562d3c1743ee8048b76075bc9a4b25</code></p><p><strong>Alfred-0.5.1.apk</strong><code>eef5d9f2efd85b5f2cae95afa58826c0586a9cf96c65bd59313bae3f3b3f6398</code></p>
+  </details>
+</section>
+</main>
+
+<footer>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a"/></svg>
+  <p>A su servicio, señor.</p>
+  <nav><a href="privacidad.html">Privacidad</a><a href="licencias.txt">Licencias y agradecimientos</a><a href="#descargar">Descargar</a></nav>
+  <small>Voz «sharvard» de Piper, entrenada con el corpus Sharvard (CC BY 3.0). Este Alfred no tiene relación con la aplicación Alfred para Mac ni con ninguna otra marca.</small>
+</footer>
+<script src="pagina.js"></script>
+</body>
+</html>
