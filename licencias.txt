@@ -21,3 +21,6 @@ App de Android:
 
 Tipografía de la web:
   Bodoni Moda (SIL Open Font License 1.1), https://github.com/indestructible-type/Bodoni
+
+Ajuste del oído al español:
+  Frecuencias de FrequencyWords (CC BY-SA 4.0), https://github.com/hermitdave/FrequencyWords

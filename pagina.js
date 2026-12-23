@@ -53,7 +53,7 @@ const agente = navigator.userAgent;
 if (/Android/.test(agente)) document.documentElement.classList.add('android');
 else if (/iPhone|iPad/.test(agente)) nota.textContent = 'Alfred todavía no existe para iPhone. Puede descargarlo en un PC con Windows o en un Android.';
 
-// Al llegar, atiende un momento: así se entiende para qué son los bordes y la isla.
+// Al llegar, atiende un momento: así se entiende para qué es la isla.
 document.body.dataset.modo = 'reposo';
 document.fonts.ready.then(async () => {
   reposo();
