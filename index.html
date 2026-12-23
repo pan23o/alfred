@@ -26,77 +26,99 @@
   <symbol id="a" viewBox="0 0 100 100"><path fill="url(#fuego)" d="M50 8 86 92H67.500L50 48 32.500 92H14z"/><path fill="#fff3e8" d="M50 71 32 61v21zM50 72l18 10V61z"/><circle cx="50" cy="71.500" r="7.500" fill="#1b1112"/><circle cx="50" cy="71.500" r="5.200" fill="#fff3e8"/></symbol>
 </defs></svg>
 
+<div class="cielo" aria-hidden="true"><i data-fondo=".12"></i><i data-fondo=".3"></i><i data-fondo="-.16"></i><i data-fondo=".42"></i></div>
+
 <main>
 <section class="portada">
-  <h1>¿Sí, señor?</h1>
+  <h1 aria-label="¿Sí, señor?" data-fondo=".22"><span aria-hidden="true"><b style="--n:0">¿</b><b style="--n:1">S</b><b style="--n:2">í</b><b style="--n:3">,</b> <b style="--n:5">s</b><b style="--n:6">e</b><b style="--n:7">ñ</b><b style="--n:8">o</b><b style="--n:9">r</b><b style="--n:10">?</b></span></h1>
   <div class="entrada">
     <div class="oferta" id="descargar">
       <p class="frase">Alfred es un asistente para su PC y su móvil. Diga su nombre y pídale algo: abre programas, escribe, busca en internet, le recuerda las cosas y le contesta de viva voz.</p>
       <div class="botones">
-        <a class="boton pc" href="Alfred-0.6.0.exe" download>Descargar para Windows <small>94 MB</small></a>
-        <a class="boton movil" href="Alfred-0.6.0.apk" download>Descargar para Android <small>31 MB</small></a>
+        <a class="boton pc" href="Alfred-0.7.0.exe" download>Descargar para Windows <small>86 MB</small></a>
+        <a class="boton movil" href="Alfred-0.7.0.apk" download>Descargar para Android <small>22 MB</small></a>
       </div>
-      <p class="nota" id="nota">Gratis, sin cuenta y sin anuncios. Versión 0.6.0.</p>
+      <p class="nota" id="nota">Gratis, sin cuenta y sin anuncios. Versión 0.7.0. ¿Tiene un móvil viejo? <a href="#potencia">Póngalo a trabajar</a>.</p>
     </div>
-    <div class="prueba">
+    <div class="prueba vidrio" data-inclina>
       <h2>Pídale algo ahora</h2>
       <ul id="frases">
         <li><button type="button" data-voz="spotify" data-modo="habla" data-dice="Abriendo Spotify, señor.">Abre Spotify</button></li>
         <li><button type="button" data-voz="tiempo" data-modo="habla" data-dice="En Sevilla hay 17 grados y está despejado, señor. Hoy, máxima de 17 y mínima de 7.">¿Qué tiempo hace en Sevilla?</button></li>
-        <li><button type="button" data-voz="nota" data-modo="habla" data-dice="Ya está escrito en el bloc de notas, señor.">Escribe la lista de tareas en el bloc de notas</button></li>
+        <li><button type="button" data-voz="nota" data-modo="habla" data-dice="Ya está escrito en el bloc de notas, señor.">Escribe la lista de tareas</button></li>
         <li><button type="button" data-voz="whatsapp" data-modo="permiso" data-dice="Necesito su autorización, señor. Revísela en pantalla.">Mándale un WhatsApp a Marcos</button></li>
         <li><button type="button" data-voz="recordatorio" data-modo="habla" data-dice="Señor, le recuerdo: sacar la pizza del horno.">Recuérdame sacar la pizza</button></li>
       </ul>
       <p class="nota">Son respuestas grabadas con la voz real de Alfred. Suba el volumen.</p>
     </div>
   </div>
-  <div class="escena">
-    <img class="ventana" src="img/ventana.webp" width="1225" height="850" alt="Ventana de Alfred en Windows: acaba de contestar qué tiempo hace en Sevilla y muestra el estado del PC y los móviles conectados.">
-    <img class="telefono" src="img/movil.webp" width="720" height="1600" alt="Alfred en el móvil, con la A en el centro y la lista de lo que ha hecho.">
+  <div class="escena" id="escena">
+    <div class="capa" data-fondo="-.05"><img class="ventana" src="img/ventana.webp" width="1225" height="850" alt="Ventana de Alfred en Windows: acaba de contestar qué tiempo hace en Sevilla y muestra el estado del PC y los móviles conectados."></div>
+    <div class="capa delante" data-fondo="-.17"><img class="telefono" src="img/movil.webp" width="720" height="1600" alt="Alfred en el móvil, con la A en el centro y la lista de lo que ha hecho."></div>
   </div>
 </section>
 
 <section class="pedir">
   <h2>Lo que puede pedirle</h2>
-  <div class="grupos">
-    <div><h3>En el ordenador</h3><ul><li>Abre el Discord y el Steam.</li><li>Escríbeme una carta para el casero en el bloc de notas.</li><li>Cierra Spotify.</li><li>Haz una captura de pantalla.</li><li>Búscame el documento del currículum.</li></ul></div>
-    <div><h3>En internet</h3><ul><li>¿Quién ganó el último Mundial?</li><li>¿Va a llover mañana?</li><li>Dime las noticias.</li><li>Ponme un vídeo de recetas de tortilla.</li><li>¿Cuánto cuesta una PlayStation 5?</li></ul></div>
-    <div><h3>En el móvil</h3><ul><li>Haz una captura y enséñamela en el PC.</li><li>No encuentro el móvil, hazlo sonar.</li><li>Pon una alarma a las siete y media.</li><li>Llévame a Sevilla.</li><li>Enciende la linterna.</li></ul></div>
-    <div><h3>Para no olvidar</h3><ul><li>Avísame en media hora de la pizza.</li><li>Apunta tomates en la lista de la compra.</li><li>¿Qué me falta por comprar?</li><li>Recuerda que vivo en Sevilla.</li><li>¿Cuánto es el 21 por ciento de 350?</li></ul></div>
+<div class="cinta" data-va="-1"><h3>En el ordenador</h3><ul><li>Abre el Discord y el Steam</li><li>Escríbeme una carta para el casero</li><li>Haz una captura de pantalla</li><li>Búscame el currículum</li><li>Cierra Spotify</li><li>¿Cuánto le queda a Claude esta semana?</li></ul></div>
+<div class="cinta" data-va="1"><h3>En internet</h3><ul><li>¿Va a llover mañana?</li><li>¿Quién ganó el último Mundial?</li><li>Dime las noticias</li><li>Ponme un vídeo de recetas de tortilla</li><li>¿Cuánto cuesta una PlayStation 5?</li></ul></div>
+<div class="cinta" data-va="-1"><h3>En el móvil</h3><ul><li>Haz una captura y enséñamela en el PC</li><li>No encuentro el móvil, hazlo sonar</li><li>Pon una alarma a las siete y media</li><li>Llévame a Sevilla</li><li>Enciende la linterna</li></ul></div>
+<div class="cinta" data-va="1"><h3>Para no olvidar</h3><ul><li>Avísame en media hora de la pizza</li><li>Apunta tomates en la compra</li><li>¿Qué me falta por comprar?</li><li>Recuerda que vivo en Sevilla</li><li>¿Cuánto es el 21 por ciento de 350?</li></ul></div>
+</section>
+
+<section class="potencia" id="potencia">
+  <div class="texto-potencia">
+    <h2>Un móvil viejo también piensa</h2>
+    <p>«Alfred Potencia» es otra app, para ese móvil que tiene en un cajón. No escucha, no habla y no puede dar órdenes: solo presta su procesador y su memoria. Déjelo enchufado y con wifi.</p>
+    <p id="ruta" role="status">Con el PC encendido, piensa el PC. El móvil viejo entra cuando al PC le falta memoria.</p>
+    <div class="botones">
+      <a class="boton" href="Alfred-Potencia-0.7.0.apk" download>Descargar Potencia <small>22 MB</small></a>
+      <button type="button" class="tecla" id="apagar" aria-pressed="false"><i></i><span>Apagar el PC</span></button>
+    </div>
+    <p class="nota">Para un Android 10 o posterior con 8 GB de RAM. Desde el PC recibe una IA de 2,7 GB.</p>
+  </div>
+  <div class="red" id="red" data-inclina>
+    <svg viewBox="0 0 520 440" aria-hidden="true">
+      <path id="r1" class="hilo" d="M150 120C250 40 330 60 390 130"/><path id="r2" class="hilo" d="M150 150C150 260 190 320 250 340"/><path id="r3" class="hilo" d="M392 165C390 260 340 320 285 340"/>
+      <circle class="pulso p1" r="6"/><circle class="pulso p2" r="6"/><circle class="pulso p3" r="6"/>
+    </svg>
+    <div class="nodo n-pc"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></svg><b>Su PC</b></div>
+    <div class="nodo n-movil"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18.500h2"/></svg><b>Su móvil</b></div>
+    <div class="nodo n-viejo"><svg viewBox="0 0 24 24"><path d="M13.500 2 6 13.500h5L10 22l8-12h-5z"/></svg><b>El viejo</b></div>
   </div>
 </section>
 
 <section class="permiso">
+  <div class="aviso vidrio" data-fondo="-.07" data-inclina><img src="img/isla4.webp" width="1024" height="400" loading="lazy" alt="Aviso de Alfred en lo alto de la pantalla: necesita permiso para crear un archivo, con los botones Autorizar y Rechazar."></div>
   <div>
     <h2>Un mayordomo no actúa a sus espaldas</h2>
-    <p>Antes de enviar un mensaje, apagar el ordenador o tocar algo delicado, Alfred le enseña exactamente qué va a hacer y espera su permiso. Con «Detener todo» lo para al instante, desde el PC o desde el móvil.</p>
-    <p>Lo que dice se convierte en texto dentro de su ordenador, y allí mismo piensa la respuesta. Solo sale a internet lo que haya que buscar.</p>
+    <p>Antes de enviar un mensaje, apagar el ordenador o tocar algo delicado, Alfred le enseña exactamente qué va a hacer y espera su permiso. Con «Detener todo» lo para al instante.</p>
+    <p>Lo que dice se convierte en texto en sus propios aparatos, y allí mismo se piensa la respuesta. Solo sale a internet lo que haya que buscar.</p>
   </div>
-  <img src="img/isla4.webp" width="1024" height="400" alt="Aviso de Alfred en lo alto de la pantalla: necesita permiso para crear un archivo, con los botones Autorizar y Rechazar.">
 </section>
 
 <section class="instalar" id="instalar">
   <h2>Cómo instalarlo</h2>
   <ol>
-    <li><h3>En el PC</h3><p>Abra <strong>Alfred-0.6.0.exe</strong> y elija cuánta inteligencia quiere. El instalador descarga la voz y la IA, entre 0,6 y 6,3 GB.</p><p>Windows puede avisar de que no conoce el programa, porque no lleva firma de pago. Pulse <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
+    <li><h3>En el PC</h3><p>Abra <strong>Alfred-0.7.0.exe</strong> y elija cuánta inteligencia quiere. El instalador descarga la voz y la IA, entre 0,6 y 6,3 GB.</p><p>Windows puede avisar de que no conoce el programa, porque no lleva firma de pago. Pulse <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
     <li><h3>En el móvil</h3><p>Descargue la app desde este mismo sitio y ábrala. Android le pedirá permiso para instalar apps de su navegador.</p><p class="solo-pc"><img src="img/qr.svg" width="132" height="132" alt="Código QR con la dirección de esta página"><span>Apunte aquí con la cámara para abrir esta página en el móvil.</span></p></li>
-    <li><h3>Los dos juntos</h3><p>En la ventana de Alfred pulse <strong>Conectar mi móvil</strong> y escanee el código con la app. Compruebe que los dos muestran el mismo número y acepte.</p><p>Desde entonces funciona también fuera de casa, mientras el PC esté encendido.</p></li>
+    <li><h3>Los dos juntos</h3><p>En Alfred del PC, entre en Móviles, pulse <strong>Conectar mi móvil</strong> y escanee el código. Compruebe que los dos muestran el mismo número y acepte.</p><p>Desde entonces funciona con wifi o con datos, dentro y fuera de casa, mientras el PC esté encendido.</p></li>
+    <li><h3>El móvil viejo, si quiere</h3><p>Instale en él <strong>Alfred-Potencia-0.7.0.apk</strong>. En el PC pulse <strong>Usar uno como potencia extra</strong>, escanee el código y déjelo enchufado.</p></li>
   </ol>
 </section>
 
 <section class="saber">
   <h2>Antes de descargarlo</h2>
-  <dl>
-    <div><dt>Qué PC hace falta</dt><dd>Windows de 64 bits. Está probado en Windows 11; en Windows 10 todavía no. La opción completa pide una tarjeta gráfica de 8 GB, la ligera 8 GB de RAM, y «solo órdenes sencillas» va en casi cualquiera.</dd></div>
-    <div><dt>Qué móvil hace falta</dt><dd>Android 12 o posterior. No hay versión para iPhone. Sin el PC, la app solo hace lo básico: abrir apps, alarmas, linterna, la hora.</dd></div>
-    <div><dt>Qué hace solo a medias</dt><dd>Es un proyecto personal en desarrollo. A veces entiende mal una frase o se equivoca en un dato: compruebe lo importante. Los WhatsApp se envían desde la aplicación de WhatsApp del PC, que tiene que estar instalada.</dd></div>
-    <div><dt>Cómo se actualiza</dt><dd>En el PC, volviendo a esta página y ejecutando el instalador nuevo; sus ajustes se conservan. La app del móvil se actualiza sola desde su PC.</dd></div>
-    <div><dt>Cómo se quita</dt><dd>En Configuración, Aplicaciones, Alfred, Desinstalar. En Android, como cualquier otra app.</dd></div>
-  </dl>
-  <details><summary>Comprobar que la descarga es la original</summary>
-    <p>Huella SHA-256 de cada archivo:</p>
-    <p><strong>Alfred-0.6.0.exe</strong><code>a49d864880265e8a7cc61df14e8f710c96692e6c3e129a0f9a38796852b16e0f</code></p><p><strong>Alfred-0.6.0.apk</strong><code>1c68a36b760b566676cf8856cd0c8dfa083efa0768b5ae5891b9874688c94ff0</code></p>
-  </details>
+  <div class="dudas">
+    <details><summary>Qué PC hace falta</summary><p>Windows de 64 bits. Está probado en Windows 11; en Windows 10 todavía no. La opción completa pide una tarjeta gráfica de 8 GB, la ligera 8 GB de RAM, y «solo órdenes sencillas» va en casi cualquiera.</p></details>
+    <details><summary>Qué móvil hace falta</summary><p>Android 12 o posterior; para Potencia, Android 10. No hay versión para iPhone. Con el PC apagado, la app hace lo básico: abrir apps, alarmas, linterna, la hora. Si tiene un móvil viejo con Potencia, también contesta preguntas por escrito.</p></details>
+    <details><summary>Cuántos datos móviles gasta</summary><p>Alrededor de medio mega por minuto de voz. Si prefiere que fuera de la wifi no escuche, apáguelo en los ajustes de la app.</p></details>
+    <details><summary>Qué hace solo a medias</summary><p>Es un proyecto personal en desarrollo. A veces entiende mal una frase o se equivoca en un dato: compruebe lo importante. Los WhatsApp se envían desde la aplicación de WhatsApp del PC, que tiene que estar instalada. Para saber cuánto le queda de Claude hace falta tener Claude Code en el PC con su sesión iniciada.</p></details>
+    <details><summary>Cómo se actualiza</summary><p>En el PC, volviendo a esta página y ejecutando el instalador nuevo; sus ajustes se conservan. La app del móvil se actualiza sola desde su PC. Potencia, instalando encima la versión nueva de esta página.</p></details>
+    <details><summary>Cómo se quita</summary><p>En Configuración, Aplicaciones, Alfred, Desinstalar. En Android, como cualquier otra app.</p></details>
+    <details><summary>Comprobar que la descarga es la original</summary><p>Huella SHA-256 de cada archivo:</p>
+    <p><strong>Alfred-0.7.0.exe</strong><code>b32ed5fe8399ab7910f40e6383b383b16c04aa5bfdf839958a2efbc65c5e0ade</code></p><p><strong>Alfred-0.7.0.apk</strong><code>b702d819a4f0b1ea457454196c7b2159085a73a441a735127855562c80493667</code></p><p><strong>Alfred-Potencia-0.7.0.apk</strong><code>07c92e3172af4ca3bebafe07ba516cba8f41bf631d5aeb5ec050ed3974c58506</code></p></details>
+  </div>
 </section>
 </main>
 
