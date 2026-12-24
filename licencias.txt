@@ -14,6 +14,8 @@ Descargado durante la instalación desde su origen:
   STT Es FastConformer Hybrid Large P&C (CC BY 4.0), de NVIDIA; modificado para Alfred: se ha
   seguido entrenando con Mozilla Common Voice (CC0) y voces sintéticas, y reducido a 8 bits
   Silero VAD (MIT)
+  CAM++ zh-en 16k common advanced (Apache 2.0), de 3D-Speaker (Alibaba), para distinguir voces;
+  convertido a ONNX por el proyecto sherpa-onnx, https://github.com/modelscope/3D-Speaker
   Voz «sharvard» de Piper, entrenada con el corpus Sharvard (CC BY 3.0),
   https://datashare.ed.ac.uk/handle/10283/574
   eSpeak NG (GPL 3.0), datos de pronunciación de la voz, https://github.com/espeak-ng/espeak-ng

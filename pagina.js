@@ -49,6 +49,90 @@ document.querySelectorAll('.boton').forEach(enlace => enlace.addEventListener('c
   if (mio === turno) reposo();
 }));
 
+// Demostraciones dibujadas: no usan el micrófono ni la cámara.
+const porId = id => document.getElementById(id);
+const sinPrisa = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function decir(modo, frase, rato = 2600) {
+  const mio = ++turno;
+  voz.pause();
+  elegido?.setAttribute('aria-pressed', 'false');
+  mostrar(modo, frase);
+  await espera(rato);
+  if (mio === turno) reposo();
+}
+
+const lecturas = ['Alfred, apunta leche, huevos y pan en la lista de la compra', 'Ponme un vídeo de recetas en YouTube', 'Recuérdame a las ocho que saque la basura', 'Baja la música un poquito'];
+let leidas = 0;
+porId('leida').onclick = () => {
+  leidas = (leidas + 1) % lecturas.length;
+  porId('leer').textContent = lecturas[leidas];
+  porId('leido').style.width = (leidas + 1) / lecturas.length * 100 + '%';
+};
+
+porId('corregir').onclick = evento => {
+  const boton = evento.currentTarget, oido = porId('oido'), bien = boton.getAttribute('aria-pressed') !== 'true';
+  boton.setAttribute('aria-pressed', bien);
+  boton.textContent = bien ? 'Probar otra vez' : 'No me ha entendido';
+  oido.classList.toggle('bien', bien);
+  oido.firstElementChild.textContent = bien ? 'Corregido: dijo' : 'Ha entendido';
+  oido.lastElementChild.textContent = bien ? 'Abre el Discord' : 'Abre el disco';
+  if (bien) decir('habla', 'Aprendido, señor.');
+};
+
+porId('solo').onclick = evento => {
+  const si = evento.currentTarget.getAttribute('aria-checked') !== 'true', ajena = porId('ajena');
+  evento.currentTarget.setAttribute('aria-checked', si);
+  ajena.classList.toggle('sorda', si);
+  ajena.querySelector('em').textContent = si ? 'Ni caso' : 'Pide permiso';
+};
+
+const pasos = [...porId('pasos').children];
+let serie = 0;
+async function encadenar() {
+  const mia = ++serie;
+  pasos.forEach(p => p.className = 'pendiente');
+  for (const [n, paso] of pasos.entries()) {
+    await espera(sinPrisa() ? 0 : 800);
+    if (mia !== serie) return;
+    paso.className = n < pasos.length - 1 ? 'hecho' : 'espera';
+  }
+  decir('permiso', 'Necesito su autorización para el mensaje, señor.', 3200);
+}
+porId('encadenar').onclick = encadenar;
+porId('pasos').addEventListener('click', evento => {
+  const boton = evento.target.closest('button');
+  if (!boton) return;
+  const si = boton.hasAttribute('data-si');
+  pasos.at(-1).className = si ? 'hecho' : '';
+  decir('habla', si ? 'Enviado, señor. Es solo un ejemplo.' : 'No lo envío, señor.');
+});
+
+document.querySelector('.pares').addEventListener('click', evento => {
+  const elegida = evento.target.closest('button');
+  if (!elegida) return;
+  porId('visor').dataset.ve = elegida.dataset.ve;
+  for (const boton of elegida.parentElement.children) boton.setAttribute('aria-pressed', boton === elegida);
+});
+
+let respuesta = 0;
+porId('responder').onclick = async () => {
+  const mia = ++respuesta, frases = [...porId('flujo').children];
+  frases.forEach(f => f.className = 'pendiente');
+  for (const frase of frases) {
+    await espera(sinPrisa() ? 0 : 900);
+    if (mia !== respuesta) return;
+    frase.className = '';
+  }
+};
+
+porId('desbloquear').onclick = evento => {
+  const boton = evento.currentTarget, abierto = boton.getAttribute('aria-pressed') !== 'true';
+  boton.setAttribute('aria-pressed', abierto);
+  boton.textContent = abierto ? 'Volver a bloquear' : 'Desbloquear';
+  porId('alba').classList.toggle('abierto', abierto);
+  porId('alba').lastElementChild.textContent = abierto ? 'Buenos días, señor. Le cuento cómo viene el día.' : 'Móvil bloqueado';
+};
+
 const agente = navigator.userAgent;
 if (/Android/.test(agente)) document.documentElement.classList.add('android');
 else if (/iPhone|iPad/.test(agente)) nota.textContent = 'Alfred todavía no existe para iPhone. Puede descargarlo en un PC con Windows o en un Android.';

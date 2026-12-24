@@ -35,10 +35,10 @@
     <div class="oferta" id="descargar">
       <p class="frase">Alfred es un asistente para su PC y su móvil. Diga su nombre y pídale algo: abre programas, escribe, busca en internet, le recuerda las cosas y le contesta de viva voz.</p>
       <div class="botones">
-        <a class="boton pc" href="Alfred-0.9.4.exe" download>Descargar para Windows <small>81 MB</small></a>
-        <a class="boton movil" href="Alfred-0.9.2.apk" download>Descargar para Android <small>36 MB</small></a>
+        <a class="boton pc" href="Alfred-0.10.0.exe" download>Descargar para Windows <small>81 MB</small></a>
+        <a class="boton movil" href="Alfred-0.10.0.apk" download>Descargar para Android <small>36 MB</small></a>
       </div>
-      <p class="nota" id="nota">Gratis, sin cuenta y sin anuncios. Versión 0.9.4. ¿Tiene un móvil viejo? <a href="#potencia">Póngalo a trabajar</a>.</p>
+      <p class="nota" id="nota">Gratis, sin cuenta y sin anuncios. Versión 0.10.0. Nuevo: <a href="#aprende">ahora aprende su voz</a>. ¿Tiene un móvil viejo? <a href="#potencia">Póngalo a trabajar</a>.</p>
     </div>
     <div class="prueba vidrio" data-inclina>
       <h2>Pídale algo ahora</h2>
@@ -58,11 +58,84 @@
   </div>
 </section>
 
+<section class="aprende" id="aprende">
+  <h2>Cuanto más le habla, mejor le entiende</h2>
+  <p class="intro">Léale unas frases, unos cinco minutos, y corríjale cuando falle. Lo que graba se queda en su PC y lo borra cuando quiera.</p>
+  <div class="trio">
+    <article class="tarjeta">
+      <h3>Léale unas frases</h3>
+      <p>Dígalas como las diría en casa, con su acento. Puede parar cuando quiera.</p>
+      <blockquote id="leer" aria-live="polite">Alfred, apunta leche, huevos y pan en la lista de la compra</blockquote>
+      <div class="barra" aria-hidden="true"><i id="leido"></i></div>
+      <button type="button" class="tecla" id="leida">Ya la he leído</button>
+    </article>
+    <article class="tarjeta">
+      <h3>Si se equivoca, dígaselo</h3>
+      <p>Pulse «No me ha entendido», escriba lo que dijo y lo hace. La próxima vez que oiga lo mismo, ya sabe qué era.</p>
+      <div class="oido" id="oido" aria-live="polite"><small>Ha entendido</small><q>Abre el disco</q></div>
+      <button type="button" class="tecla" id="corregir" aria-pressed="false">No me ha entendido</button>
+    </article>
+    <article class="tarjeta">
+      <h3>Que solo le obedezca a usted</h3>
+      <p>Si quiere, no hará caso a otras voces. Viene apagado y es por comodidad, no una medida de seguridad.</p>
+      <button type="button" class="interruptor" id="solo" role="switch" aria-checked="false"><span>Obedecer solo a mi voz</span><i></i></button>
+      <ul class="voces" aria-live="polite">
+        <li><b>Usted</b><q>Sube el volumen</q><em>Lo hace</em></li>
+        <li id="ajena"><b>La tele</b><q>Apaga el ordenador</q><em>Pide permiso</em></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="cadena">
+  <div>
+    <h2>Todo en una frase</h2>
+    <p>Encadene varias órdenes sin parar a tomar aire. Las va haciendo y, si una es un mensaje, se lo enseña antes de enviarlo.</p>
+    <p class="dicho">«Alfred, abre Spotify, sube el volumen y dile a Marcos que ya voy»</p>
+    <button type="button" class="tecla" id="encadenar">Ver cómo lo hace</button>
+  </div>
+  <ol class="pasos vidrio" id="pasos" data-inclina aria-live="polite">
+    <li>Abrir Spotify</li>
+    <li>Subir el volumen</li>
+    <li>WhatsApp a Marcos: «Ya voy»
+      <span class="permitir"><button type="button" data-si>Autorizar</button><button type="button">Rechazar</button></span></li>
+  </ol>
+</section>
+
+<section class="mas">
+  <h2>Más despierto</h2>
+  <div class="trio">
+    <article class="tarjeta">
+      <h3>Enséñeselo</h3>
+      <p>Haga una foto con el móvil o pregúntele por lo que hay en la pantalla. Está en pruebas y necesita la IA completa.</p>
+      <div class="visor" id="visor" data-ve="papel" aria-hidden="true"><div class="papel"><b></b><b></b><b></b></div><div class="fallo"><strong>Error</strong><b></b><b></b></div><i></i></div>
+      <div class="pares">
+        <button type="button" data-ve="papel" aria-pressed="true">«¿Qué pone aquí?»</button>
+        <button type="button" data-ve="fallo" aria-pressed="false">«¿Qué es este error?»</button>
+      </div>
+    </article>
+    <article class="tarjeta">
+      <h3>Contesta sin hacerle esperar</h3>
+      <p>Empieza a decir la primera frase mientras todavía está pensando las demás.</p>
+      <p class="pregunta">«¿Cómo quito una mancha de café?»</p>
+      <p class="flujo" id="flujo"><span>Cuanto antes, mejor, señor.</span> <span>Empape con agua fría sin frotar.</span> <span>Después, un poco de jabón y a lavar.</span></p>
+      <button type="button" class="tecla" id="responder">Preguntar</button>
+    </article>
+    <article class="tarjeta">
+      <h3>Buenos días</h3>
+      <p>Al desbloquear el móvil por la mañana le pone al día, una vez y sin que se lo pida.</p>
+      <div class="alba" id="alba"><time>7:30</time><p aria-live="polite">Móvil bloqueado</p></div>
+      <button type="button" class="tecla" id="desbloquear" aria-pressed="false">Desbloquear</button>
+    </article>
+  </div>
+  <p class="nota">Las escenas de esta página son ejemplos dibujados: aquí no se usa su micrófono ni su cámara.</p>
+</section>
+
 <section class="pedir">
   <h2>Lo que puede pedirle</h2>
-<div class="cinta" data-va="-1"><h3>En el ordenador</h3><ul><li>Abre el Discord y el Steam</li><li>Escríbeme una carta para el casero</li><li>Haz una captura de pantalla</li><li>Búscame el currículum</li><li>Cierra Spotify</li><li>¿Cuánto le queda a Claude esta semana?</li></ul></div>
+<div class="cinta" data-va="-1"><h3>En el ordenador</h3><ul><li>Abre el Discord y el Steam</li><li>¿Qué es este error?</li><li>Escríbeme una carta para el casero</li><li>Haz una captura de pantalla</li><li>Búscame el currículum</li><li>Cierra Spotify</li><li>¿Cuánto le queda a Claude esta semana?</li></ul></div>
 <div class="cinta" data-va="1"><h3>En internet</h3><ul><li>¿Va a llover mañana?</li><li>¿Quién ganó el último Mundial?</li><li>Dime las noticias</li><li>Ponme un vídeo de recetas de tortilla</li><li>¿Cuánto cuesta una PlayStation 5?</li></ul></div>
-<div class="cinta" data-va="-1"><h3>En el móvil</h3><ul><li>Haz una captura y enséñamela en el PC</li><li>No encuentro el móvil, hazlo sonar</li><li>Pon una alarma a las siete y media</li><li>Llévame a Sevilla</li><li>Enciende la linterna</li></ul></div>
+<div class="cinta" data-va="-1"><h3>En el móvil</h3><ul><li>Haz una captura y enséñamela en el PC</li><li>No encuentro el móvil, hazlo sonar</li><li>Pon una alarma a las siete y media</li><li>Llévame a Sevilla</li><li>Enciende la linterna</li><li>¿Qué pone aquí?</li></ul></div>
 <div class="cinta" data-va="1"><h3>Para no olvidar</h3><ul><li>Avísame en media hora de la pizza</li><li>Apunta tomates en la compra</li><li>¿Qué me falta por comprar?</li><li>Recuerda que vivo en Sevilla</li><li>¿Cuánto es el 21 por ciento de 350?</li></ul></div>
 </section>
 
@@ -72,7 +145,7 @@
     <p>«Alfred Potencia» es otra app, para ese móvil que tiene en un cajón. No escucha, no habla y no puede dar órdenes: solo presta su procesador y su memoria. Déjelo enchufado y con wifi.</p>
     <p id="ruta" role="status">Con el PC encendido, piensa el PC. El móvil viejo entra cuando al PC le falta memoria.</p>
     <div class="botones">
-      <a class="boton" href="Alfred-Potencia-0.9.2.apk" download>Descargar Potencia <small>22 MB</small></a>
+      <a class="boton" href="Alfred-Potencia-0.10.0.apk" download>Descargar Potencia <small>22 MB</small></a>
       <button type="button" class="tecla" id="apagar" aria-pressed="false"><i></i><span>Apagar el PC</span></button>
     </div>
     <p class="nota">Para un Android 10 o posterior con 8 GB de RAM. Desde el PC recibe una IA de 2,7 GB.</p>
@@ -93,17 +166,17 @@
   <div>
     <h2>Un mayordomo no actúa a sus espaldas</h2>
     <p>Antes de enviar un mensaje, apagar el ordenador o tocar algo delicado, Alfred le enseña exactamente qué va a hacer y espera su permiso. Con «Detener todo» lo para al instante.</p>
-    <p>Lo que dice se convierte en texto en sus propios aparatos, y allí mismo se piensa la respuesta. Solo sale a internet lo que haya que buscar.</p>
+    <p>Lo que dice se convierte en texto en sus propios aparatos, y allí mismo se piensa la respuesta. Solo sale a internet lo que haya que buscar, y el sonido no se guarda, salvo las frases que usted grabe o corrija. <a href="privacidad.html">Cómo se trata todo</a>.</p>
   </div>
 </section>
 
 <section class="instalar" id="instalar">
   <h2>Cómo instalarlo</h2>
   <ol>
-    <li><h3>En el PC</h3><p>Abra <strong>Alfred-0.9.4.exe</strong> y elija cuánta inteligencia quiere. El instalador descarga la voz y la IA, entre 0,6 y 6,3 GB.</p><p>Windows puede avisar de que no conoce el programa, porque no lleva firma de pago. Pulse <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
+    <li><h3>En el PC</h3><p>Abra <strong>Alfred-0.10.0.exe</strong> y elija cuánta inteligencia quiere. El instalador descarga la voz y la IA, entre 0,6 y 7,2 GB.</p><p>Windows puede avisar de que no conoce el programa, porque no lleva firma de pago. Pulse <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
     <li><h3>En el móvil</h3><p>Descargue la app desde este mismo sitio y ábrala. Android le pedirá permiso para instalar apps de su navegador.</p><p class="solo-pc"><img src="img/qr.svg" width="132" height="132" alt="Código QR con la dirección de esta página"><span>Apunte aquí con la cámara para abrir esta página en el móvil.</span></p></li>
-    <li><h3>Los dos juntos</h3><p>En Alfred del PC, entre en Móviles, pulse <strong>Conectar mi móvil</strong> y escanee el código. Compruebe que los dos muestran el mismo número y acepte.</p><p>Desde entonces funciona con wifi o con datos, dentro y fuera de casa, mientras el PC esté encendido.</p></li>
-    <li><h3>El móvil viejo, si quiere</h3><p>Instale en él <strong>Alfred-Potencia-0.9.2.apk</strong>. En el PC pulse <strong>Usar uno como potencia extra</strong>, escanee el código y déjelo enchufado.</p></li>
+    <li><h3>Los dos juntos</h3><p>En Alfred del PC, entre en Móviles, pulse <strong>Conectar mi móvil</strong> y escanee el código. Compruebe que los dos muestran el mismo número y acepte.</p><p>Desde entonces funciona con wifi o con datos, dentro y fuera de casa, mientras el PC esté encendido.</p><p>Después, si quiere, enséñele su voz: en el PC, pestaña <strong>Su voz</strong>; en la app, <strong>Ajustes → Enseñarle mi voz</strong>.</p></li>
+    <li><h3>El móvil viejo, si quiere</h3><p>Instale en él <strong>Alfred-Potencia-0.10.0.apk</strong>. En el PC pulse <strong>Usar uno como potencia extra</strong>, escanee el código y déjelo enchufado.</p></li>
   </ol>
 </section>
 
@@ -114,11 +187,11 @@
     <details><summary>Qué móvil hace falta</summary><p>Android 12 o posterior; para Potencia, Android 10. No hay versión para iPhone. Con el PC apagado sigue atendiendo a su nombre y hace lo básico: abrir apps, alarmas, linterna, la hora. Para eso guarda el oído de Alfred, unos 115 MB, la primera vez que está en la wifi de casa. Si tiene un móvil viejo con Potencia, también contesta preguntas por escrito.</p></details>
     <details><summary>Cuántos datos móviles gasta</summary><p>Alrededor de medio mega por minuto de voz. Si prefiere que fuera de la wifi no escuche, apáguelo en los ajustes de la app.</p></details>
     <details><summary>Qué hace falta para usarlo fuera de casa</summary><p>Que el PC esté encendido y con internet. Alfred evita que se suspenda solo mientras haya un móvil emparejado, y la pantalla se apaga igual. Si prefiere ahorrar luz, desactive «Disponible fuera de casa» en los ajustes del PC.</p></details>
-    <details><summary>Qué hace solo a medias</summary><p>Es un proyecto personal en desarrollo. A veces entiende mal una frase o se equivoca en un dato: compruebe lo importante. El oído está afinado con voces del sur, pero sobre todo sintéticas. Los WhatsApp se envían desde la aplicación de WhatsApp del PC, que tiene que estar instalada. Para saber cuánto le queda de Claude hace falta tener Claude Code en el PC con su sesión iniciada.</p></details>
+    <details><summary>Qué hace solo a medias</summary><p>Es un proyecto personal en desarrollo. A veces entiende mal una frase o se equivoca en un dato: compruebe lo importante. El oído está afinado con voces del sur, pero sobre todo sintéticas: por eso conviene <a href="#aprende">enseñarle la suya</a>. Los WhatsApp se envían desde la aplicación de WhatsApp del PC, que tiene que estar instalada. Para saber cuánto le queda de Claude hace falta tener Claude Code en el PC con su sesión iniciada.</p></details>
     <details><summary>Cómo se actualiza</summary><p>En el PC, volviendo a esta página y ejecutando el instalador nuevo; sus ajustes se conservan. La app del móvil se actualiza sola desde su PC. Potencia, instalando encima la versión nueva de esta página.</p></details>
     <details><summary>Cómo se quita</summary><p>En Configuración, Aplicaciones, Alfred, Desinstalar. En Android, como cualquier otra app.</p></details>
     <details><summary>Comprobar que la descarga es la original</summary><p>Huella SHA-256 de cada archivo:</p>
-    <p><strong>Alfred-0.9.4.exe</strong><code>05c40095edd9a52cb52720688635e848041ef193a1ae1da4bd9cc41bcf207859</code></p><p><strong>Alfred-0.9.2.apk</strong><code>48c15ecf877c1aa28503668a804e04f4eaf75c29327ea8408e866d9e2432a16b</code></p><p><strong>Alfred-Potencia-0.9.2.apk</strong><code>5968b3f569e4279a45318009af42c5d986182e4bf3ca2dfadfdc16d6fbec4b08</code></p></details>
+    <p><strong>Alfred-0.10.0.exe</strong><code>c1e74611c373fc9457bdb0ca51fcf8840055052f00273656110fd6978293622b</code></p><p><strong>Alfred-0.10.0.apk</strong><code>fe58a88b36157f05ffc9c11a79fd0592d0519e909666eb423e61d7d92f61aa78</code></p><p><strong>Alfred-Potencia-0.10.0.apk</strong><code>95ed5615cc008c4f685255bf00354e8b6e5200fe166d6c65f17eed4e2c835bb9</code></p></details>
   </div>
 </section>
 </main>
@@ -126,7 +199,7 @@
 <footer>
   <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#a"/></svg>
   <p>A su servicio, señor.</p>
-  <nav><a href="privacidad.html">Privacidad</a><a href="licencias.txt">Licencias y agradecimientos</a><a href="#descargar">Descargar</a></nav>
+  <nav><a href="#aprende">Novedades</a><a href="privacidad.html">Privacidad</a><a href="licencias.txt">Licencias y agradecimientos</a><a href="#descargar">Descargar</a></nav>
   <small>Voz «sharvard» de Piper, entrenada con el corpus Sharvard (CC BY 3.0). Este Alfred no tiene relación con la aplicación Alfred para Mac ni con ninguna otra marca.</small>
 </footer>
 <script src="pagina.js"></script>
