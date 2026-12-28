@@ -166,6 +166,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}foote
 .texto{max-width:48rem;margin:auto;padding:90px 22px}.texto h1{font-size:clamp(2.600rem,8vw,4.500rem);line-height:1;margin-bottom:26px;white-space:normal}
 .texto h2{font-size:1.350rem;margin:36px 0 8px}.texto p{margin-bottom:14px;color:var(--suave)}.texto a{color:var(--ambar)}
 
+/* Palabras que se encienden al bajar. Sin JavaScript se leen todas. */
+.promesa{height:260vh;height:260svh;padding-block:0}
+.promesa p{position:sticky;top:0;display:flex;flex-wrap:wrap;align-content:center;gap:.08em .27em;min-height:100vh;min-height:100svh;max-width:19em;margin:auto;font:600 clamp(2rem,5.100vw,4.700rem)/1.120 var(--gala);letter-spacing:-.02em}
+.promesa span{--k:1;color:color-mix(in srgb,#fff3e8 calc(var(--k)*100%),#fff3e82b);--b:calc((1 - var(--k))*var(--k)*4);text-shadow:0 0 34px rgb(255 138 61/var(--b)),0 0 12px rgb(255 176 103/var(--b))}
 @media (max-width:1100px){.trio{grid-template-columns:minmax(0,1fr);max-width:38rem}}
 @media (max-width:900px){
  .cadena{grid-template-columns:minmax(0,1fr)}
@@ -178,4 +182,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}foote
  details{padding:20px 22px}
 }
 @media (pointer:coarse){.solo-pc{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ondas b{transform:scaleY(.7)}[data-fondo]{translate:none}.pulso{offset-distance:50%}}
+@media (prefers-reduced-motion:reduce){.promesa{height:auto}.promesa p{position:static}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ondas b{transform:scaleY(.7)}[data-fondo]{translate:none}.pulso{offset-distance:50%}}

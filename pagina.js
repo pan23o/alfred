@@ -157,6 +157,7 @@ const luces = document.querySelector('.cielo'), escena = document.getElementById
 let pendiente = false;
 function mover() {
   pendiente = false;
+  encender();
   if (quieto.matches) return;
   const alto = innerHeight, y = scrollY;
   for (const capa of capas) {
@@ -177,6 +178,15 @@ function mover() {
     const paso = Math.min(1, Math.max(0, 1 - caja.bottom / (alto + caja.height)));
     lista.style.setProperty('--x', -sobra * (cinta.dataset.va < 0 ? paso : 1 - paso));
   }
+}
+// Las palabras se encienden una a una según se baja; la que se está encendiendo arde un poco.
+const promesa = porId('promesa'), palabras = promesa.firstElementChild.textContent.trim().split(/\s+/).map(p => Object.assign(document.createElement('span'), {textContent: p}));
+promesa.firstElementChild.replaceChildren(...palabras.flatMap(p => [p, ' ']));
+function encender() {
+  const caja = promesa.getBoundingClientRect(), alto = innerHeight;
+  if (quieto.matches || caja.bottom < 0 || caja.top > alto) return;
+  const va = Math.min(1, Math.max(0, (alto * .25 - caja.top) / (caja.height - alto * .95))) * (palabras.length + 4);
+  palabras.forEach((p, i) => p.style.setProperty('--k', Math.min(1, Math.max(0, (va - i) / 4)).toFixed(3)));
 }
 const pedirMovimiento = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
 addEventListener('scroll', pedirMovimiento, {passive: true});
