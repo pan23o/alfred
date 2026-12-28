@@ -166,6 +166,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}foote
 .texto{max-width:48rem;margin:auto;padding:90px 22px}.texto h1{font-size:clamp(2.600rem,8vw,4.500rem);line-height:1;margin-bottom:26px;white-space:normal}
 .texto h2{font-size:1.350rem;margin:36px 0 8px}.texto p{margin-bottom:14px;color:var(--suave)}.texto a{color:var(--ambar)}
 
+/* el botón del sonido */
+.sonido{position:fixed;z-index:25;right:14px;bottom:14px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;cursor:pointer;border-radius:50%;background:#33222a;color:var(--ambar)}
+.sonido svg{width:23px;height:23px}.sonido[aria-pressed=true] .off,.sonido[aria-pressed=false] .on{display:none}
 /* Palabras que se encienden al bajar. Sin JavaScript se leen todas. */
 .promesa{height:260vh;height:260svh;padding-block:0}
 .promesa p{position:sticky;top:0;display:flex;flex-wrap:wrap;align-content:center;gap:.08em .27em;min-height:100vh;min-height:100svh;max-width:19em;margin:auto;font:600 clamp(2rem,5.100vw,4.700rem)/1.120 var(--gala);letter-spacing:-.02em}

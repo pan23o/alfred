@@ -1,6 +1,38 @@
+/* sonidos hechos con código, sin archivos: solo suenan después de tocar algo, y el botón los calla */
+const Son=(()=>{
+ let c=null,sal=null,buf=null,si=true;const ult={};try{si=localStorage.getItem('sonido')!=='no'}catch{}
+ const abre=()=>{
+  if(!si||document.hidden)return null;
+  if(!c){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return null;
+   try{c=new(window.AudioContext||window.webkitAudioContext)()}catch{return null}
+   const p=c.createDynamicsCompressor();sal=c.createGain();sal.gain.value=.55;sal.connect(p);p.connect(c.destination);
+   buf=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(c.state==='suspended')c.resume();return c};
+ const sobre=(t,dura,vol,ataque)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+ataque);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(ataque+.01,dura));g.connect(sal);return g};
+ const S={
+  // una nota; con «hasta» resbala de una frecuencia a otra
+  tono(f,{hasta=f,dura=.15,vol=.2,tipo='sine',en=0,ataque=.005}={}){if(!abre())return;const t=c.currentTime+en,o=c.createOscillator();o.type=tipo;o.frequency.setValueAtTime(f,t);if(hasta!==f)o.frequency.exponentialRampToValueAtTime(hasta,t+dura);o.connect(sobre(t,dura,vol,ataque));o.start(t);o.stop(t+dura+.05)},
+  // soplo de aire o de agua, filtrado
+  ruido({de=1000,a=de,dura=.1,vol=.2,q=1,tipo='bandpass',en=0,ataque=.004}={}){if(!abre())return;const t=c.currentTime+en,n=c.createBufferSource(),f=c.createBiquadFilter();n.buffer=buf;f.type=tipo;f.Q.value=q;f.frequency.setValueAtTime(de,t);if(a!==de)f.frequency.exponentialRampToValueAtTime(a,t+dura);n.connect(f);f.connect(sobre(t,dura,vol,ataque));n.start(t,Math.random());n.stop(t+dura+.05)},
+  notas(l,{paso=.08,...o}={}){l.forEach((f,i)=>S.tono(f,{...o,en:(o.en||0)+i*paso}))},
+  // para lo que se repite al arrastrar: como mucho una vez cada tantos milisegundos
+  cada(k,ms){const t=performance.now();if(t-(ult[k]||-1e9)<ms)return false;ult[k]=t;return true},
+  get activo(){return si},alCambiar:null,prueba:null};
+ const b=document.createElement('button');b.type='button';b.className='sonido';
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path class="on" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16.500 9a4.200 4.200 0 0 1 0 6M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="m16.500 9.500 5 5m0-5-5 5"/></svg>';
+ const pon=()=>{b.setAttribute('aria-pressed',si);b.setAttribute('aria-label',si?'Quitar el sonido':'Poner el sonido');b.title=si?'Quitar el sonido':'Poner el sonido'};pon();
+ b.onclick=e=>{e.stopPropagation();si=!si;try{localStorage.setItem('sonido',si?'si':'no')}catch{}pon();if(si){abre();S.prueba?.()}else if(c)c.suspend();S.alCambiar?.(si)};
+ document.body.append(b);document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():si&&c.resume()});
+ return S})();
+// Campanillas de casa seria: una nota y sus armónicos.
+const campana = (f, en = 0, vol = .16) => { Son.tono(f, {dura: .9, vol, en}); Son.tono(f * 2.76, {dura: .28, vol: vol * .3, en}); };
+const pulsar = () => { Son.tono(320, {hasta: 190, dura: .05, vol: .2, tipo: 'triangle'}); };
+Son.prueba = () => campana(784);
 const isla = document.getElementById('isla'), dentro = isla.firstElementChild;
 const texto = document.getElementById('isla-texto'), nota = document.getElementById('nota');
 const voz = new Audio();
+Son.alCambiar = si => { voz.muted = !si; };
+voz.muted = !Son.activo;
 let turno = 0, elegido = null;
 
 function mostrar(modo, frase) {
@@ -26,6 +58,7 @@ async function pedir(boton) {
   boton.setAttribute('aria-pressed', 'true');
   voz.src = `voz/${boton.dataset.voz}.mp3`;
   mostrar('escucha', 'Le escucho');
+  campana(659); campana(988, .11);
   await espera(700);
   if (mio !== turno) return;
   mostrar(boton.dataset.modo, boton.dataset.dice);
@@ -57,6 +90,7 @@ async function decir(modo, frase, rato = 2600) {
   voz.pause();
   elegido?.setAttribute('aria-pressed', 'false');
   mostrar(modo, frase);
+  if (modo === 'permiso') { campana(784); campana(784, .22); } else campana(880);
   await espera(rato);
   if (mio === turno) reposo();
 }
@@ -95,6 +129,7 @@ async function encadenar() {
     await espera(sinPrisa() ? 0 : 800);
     if (mia !== serie) return;
     paso.className = n < pasos.length - 1 ? 'hecho' : 'espera';
+    if (n < pasos.length - 1) campana(523 + n * 136, 0, .1);
   }
   decir('permiso', 'Necesito su autorización para el mensaje, señor.', 3200);
 }
@@ -130,6 +165,7 @@ porId('desbloquear').onclick = evento => {
   boton.setAttribute('aria-pressed', abierto);
   boton.textContent = abierto ? 'Volver a bloquear' : 'Desbloquear';
   porId('alba').classList.toggle('abierto', abierto);
+  if (abierto) [392, 494, 587, 784].forEach((f, i) => campana(f, i * .13, .12));
   porId('alba').lastElementChild.textContent = abierto ? 'Buenos días, señor. Le cuento cómo viene el día.' : 'Móvil bloqueado';
 };
 
@@ -186,6 +222,10 @@ function encender() {
   const caja = promesa.getBoundingClientRect(), alto = innerHeight;
   if (quieto.matches || caja.bottom < 0 || caja.top > alto) return;
   const va = Math.min(1, Math.max(0, (alto * .25 - caja.top) / (caja.height - alto * .95))) * (palabras.length + 4);
+  // cada palabra que se enciende o se apaga pulsa una cuerda
+  const van = Math.round(va);
+  if (encender.van !== undefined && van !== encender.van && Son.cada('palabra', 55)) Son.tono([392, 440, 523, 587, 659, 784, 880][van * 3 % 7], {dura: .5, vol: .07, tipo: 'triangle'});
+  encender.van = van;
   palabras.forEach((p, i) => p.style.setProperty('--k', Math.min(1, Math.max(0, (va - i) / 4)).toFixed(3)));
 }
 const pedirMovimiento = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
@@ -211,3 +251,5 @@ apagar.onclick = () => {
   document.getElementById('red').classList.toggle('sin-pc', fuera);
   ruta.textContent = fuera ? 'Con el PC apagado, su móvil le pregunta directamente al viejo. Lo que necesite el PC espera a que vuelva.' : encendido;
 };
+
+document.addEventListener('click', evento => { if (evento.target.closest('.tecla, .interruptor, .pares button, summary, .permitir button')) pulsar(); });
